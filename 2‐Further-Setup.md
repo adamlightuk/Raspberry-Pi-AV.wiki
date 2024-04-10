@@ -83,8 +83,8 @@ Open and edit the config file
 `sudo nano /etc/nginx/nginx.conf`
 
 Add the following code to the bottom of the file:
-
-`rtmp {
+```
+rtmp {
 
  server {
 
@@ -102,8 +102,8 @@ Add the following code to the bottom of the file:
 
  }
 
-}`
-
+}
+```
 
 [This page](https://github.com/arut/nginx-rtmp-module/wiki/Directives) has a list of functions you can call to customise the stream. For example, only letting certain IP addresses push rtmp to the Pi.
 Press Ctrl-X then Y then ENTER to save and exit.
