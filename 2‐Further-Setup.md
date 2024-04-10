@@ -29,3 +29,7 @@ Then `sudo raspi-config`
 Select **Interfacing Options**, select **VNC** and then **Yes**.
 
 Access the remote desktop using [RealVNC VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/) and, like PuTTY, enter the Pi’s IP address, user and password.
+
+## SFTP
+
+SSH also supports file transfer. Using [FileZilla](https://filezilla-project.org/), you can send and download files to and from the Pi over the network. Start a new connection in the same way with IP address, user and password. You are then presented with your file system on the left and the Pi’s file system on the right. You can then drag and drop or copy and paste files around easily.
