@@ -65,3 +65,37 @@ Adobe has [support for NDI](https://www.newtek.com/software/adobe-creative-cloud
 You will need to be considerate about network bandwidth when using NDI as each feed could be up to 100Mbps for FHD. This is likely not a problem on a wired LAN but shouldn’t really be attempted with WiFi.
 
 NDI over the internet is not viable currently for normal folk. [Sienna Cloud](https://www.ndi.cloud/secure.html) is a bespoke NDI over the internet solution but is not available to the general public.
+
+# 2.3 RTMP Server (Live Stream Video to and from the Pi)
+
+Streaming RTMP either over the internet or on the network allows for wireless cameras or sending a feed to another location with very low latency. NGINX is a web server that can distribute RTMP. We’ll use the Raspberry Pi as the playback as well, so any stream to the Pi is outputted over HDMI.
+
+To install NGINX, in a terminal type:
+
+`sudo apt install nginx`
+
+Add the RTMP Module
+
+`sudo apt-get install libnginx-mod-rtmp`
+
+Open and edit the config file
+
+`sudo nano /etc/nginx/nginx.conf`
+
+Add the following code to the bottom of the file:
+
+> rtmp {
+>  server {
+>   listen 1935;
+>   chunk_size 4096;
+>   application live {
+>    live on;
+>    record off;
+>   }
+>  }
+> }
+
+[This page](https://github.com/arut/nginx-rtmp-module/wiki/Directives) has a list of functions you can call to customise the stream. For example, only letting certain IP addresses push rtmp to the Pi.
+Press Ctrl-X then Y then ENTER to save and exit.
+Then restart NGINX by entering sudo systemctl restart nginx
+You can check that Nginx is active by going to the Raspberry Pi’s IP address in a browser. It should say ‘Welcome to nginx!’
