@@ -64,4 +64,6 @@ Select **OK** and **Finish**. Reboot the Pi by selecting **Yes** when prompted.
 
 To be able to communicate with the Pi over the network, it needs a static IP address (or hostname) that we can always access. It’s important to **write down the IP addresses** given to each Pi as well as labelling them so we don’t assign multiple devices to the same address accidentally and can pinpoint which device is associated with each network address. _Your IP address needs to be [within your network](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html). It is a good idea to change the range of DHCP (automatic IP addressing) to exclude the static IP addresses using your router config._
 
+We’ll set this up using a terminal window. To open one press **CTRL + ALT + T** .
+
 
