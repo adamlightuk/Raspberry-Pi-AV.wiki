@@ -1,3 +1,5 @@
+# 1.0: Intro
+
 The Raspberry Pi is a fairly powerful computer box capable of many useful things in the live event/broadcasting field. I’ve collated my experimentation and ideas into this document so that you can use your Raspberry Pi at live events/streams. For most of this guide, I will use configuration through the terminal.
 
 The Raspberry Pi is a barebones single board computer (SBC). When you buy a Pi, there are several things you'll need to get started. 
@@ -17,3 +19,13 @@ Tools Required:
 * Keyboard
 * Mouse
 * Display
+
+# 1.1: Install the OS
+
+Ensure the SD card is empty; the contents will be deleted in the process.
+
+Load the Raspberry Pi OS onto the SD using the Raspberry Pi Imager Software. If you are installing a custom software image like Playoutbee, you can also select that here.
+
+![Raspberry Pi Imager](https://files.gitbook.com/v0/b/gitbook-legacy-files/o/assets%2Fraspberry-pi-broadcast-configuration%2F-MXYUkzUcpAv3cYhAaCm%2F-MXYXtJvIKdldAJqaDCU%2F0.png?generation=1617651539789832&alt=media)
+
+
