@@ -143,3 +143,9 @@ Change the following settings:
 `hdmi_mode=33` (Specifies resolution and frequency. In this case 1080p25)
 
 Press **Ctrl-X** then **Y** then **ENTER** to save and exit. Type `sudo reboot` .
+
+# 1.5: Initial Setup Conclusion
+
+You're done! That's all the setup needed for the Pi to be usable.
+
+Now would be a good time to run `sudo apt-get update` and `sudo apt-get upgrade`
