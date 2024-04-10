@@ -84,25 +84,16 @@ Open and edit the config file
 
 Add the following code to the bottom of the file:
 
-``` rtmp {```
-
-  ```server {```
-
-   ```listen 1935;```
-
-   ```chunk_size 4096;```
-
-   ```application live {```
-
-    ```live on;```
-
-    ```record off;```
-
-   ```}```
-
-  ```}```
-
- ```}```
+`rtmp {
+ server {
+  listen 1935;
+  chunk_size 4096;
+  application live {
+   live on;
+   record off;
+  }
+ }
+}`
 
 
 [This page](https://github.com/arut/nginx-rtmp-module/wiki/Directives) has a list of functions you can call to customise the stream. For example, only letting certain IP addresses push rtmp to the Pi.
