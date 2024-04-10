@@ -129,3 +129,17 @@ Press **Ctrl-X** then **Y** then **ENTER** to save and exit. Type `sudo reboot` 
 # 1.4: Configure AV settings for Broadcasts
 
 When using the Raspberry Pi as a video device, we need to be able to control exactly what it’s sending over the HDMI so it can be seen by a vision mixer without compatibility issues. For example, sending 4K to an HD switcher. We’ll change the HDMI output to 1080P 25Hz which is the standard used in my video system. If you use a different standard, you will need to set a different HDMI mode. These are documented [here](https://www.raspberrypi.org/documentation/configuration/config-txt/video.md) under hdmi_mode.
+
+In a terminal, enter `sudo nano /boot/config.txt`
+
+Change the following settings:
+
+`disable_overscan=1` (This ensures the image takes up the whole screen)
+
+`hdmi_drive=2` (This enables Audio over HDMI)
+
+`hdmi_group=1` (Sets the type of signal to standard broadcast resolutions)
+
+`hdmi_mode=33` (Specifies resolution and frequency. In this case 1080p25)
+
+Press **Ctrl-X** then **Y** then **ENTER** to save and exit. Type `sudo reboot` .
