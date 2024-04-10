@@ -99,8 +99,11 @@ This will open the network config file in a text editor called Nano.
 Add the following lines at the end of the file:
 
 `interface wlan0`
+
 `static ip_address=[IP address]/24`
+
 `static routers=[Router IP address]`
+
 `static domain_name_servers=[Router IP address]`
 
 Press **Ctrl-X** then **Y** then **ENTER** to save and exit. Type `sudo reboot` .
