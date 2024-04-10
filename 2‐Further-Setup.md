@@ -85,14 +85,23 @@ Open and edit the config file
 Add the following code to the bottom of the file:
 
 `rtmp {
+
  server {
+
   listen 1935;
+
   chunk_size 4096;
+
   application live {
+
    live on;
+
    record off;
+
   }
+
  }
+
 }`
 
 
