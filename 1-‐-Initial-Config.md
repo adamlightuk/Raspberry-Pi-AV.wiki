@@ -28,4 +28,12 @@ Load the Raspberry Pi OS onto the SD using the Raspberry Pi Imager Software. If 
 
 ![Raspberry Pi Imager](https://files.gitbook.com/v0/b/gitbook-legacy-files/o/assets%2Fraspberry-pi-broadcast-configuration%2F-MXYUkzUcpAv3cYhAaCm%2F-MXYXtJvIKdldAJqaDCU%2F0.png?generation=1617651539789832&alt=media)
 
+Select the OS and SD card and click 'Write'
+
+The writing process could take a while.
+
+# 1.2: Initial Setup
+
+
+
 
