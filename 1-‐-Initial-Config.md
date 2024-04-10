@@ -36,29 +36,29 @@ The writing process could take a while.
 
 Insert the SD card into the Raspberry Pi. Plug in a display, mouse and keyboard. Then plug the Pi into power. Ensure the power supply matches the [requirements](https://www.raspberrypi.org/documentation/hardware/raspberrypi/power/README.md) for your model of Pi. The Pi will then boot.
 
-You will then be greeted with a welcome screen. Click Next.
+You will then be greeted with a welcome screen. Click **Next**.
 
-Set the Country and Timezone. Click Next.
+Set the Country and Timezone. Click **Next**.
 
-Enter a new password for the Pi. Write this down. If the Pi is out of view of the public, you could stick a label with the password on it. Click Next.
+Enter a new password for the Pi. Write this down. If the Pi is out of view of the public, you could stick a label with the password on it. Click **Next**.
 
-The Pi will ask about display resolution. We’ll configure this manually later. Click Next.
+The Pi will ask about display resolution. We’ll configure this manually later. Click **Next**.
 
-The Pi will ask about a wireless network. We’ll configure this manually later. Click Skip.
+The Pi will ask about a wireless network. We’ll configure this manually later. Click **Skip**.
 
-The Pi will try and update its software, as we haven't configured a network yet, we can do this later. Click Skip.
+The Pi will try and update its software, as we haven't configured a network yet, we can do this later. Click **Skip**.
 
-Setup Complete. Click Done.
+Setup Complete. Click **Done**.
 
-Press CTRL + ALT + T to open a terminal.
+Press **CTRL + ALT + T** to open a terminal.
 
 Type : `sudo raspi-config`
 
-Select Network Options, then N1 Hostname.
+Select **Network Options**, then **N1 Hostname**.
 
 Change the Hostname to something recognisable. Pay attention to which characters are allowed.
 
-Select <OK> and <Finish>. Reboot the Pi by selecting <Yes> when prompted.
+Select **OK** and **Finish**. Reboot the Pi by selecting **Yes** when prompted.
 
 
 
