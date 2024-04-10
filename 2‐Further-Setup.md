@@ -126,4 +126,4 @@ Some useful services for rtmp encoding are:
 - [OBS](https://obsproject.com/) for mac, windows and linux. Allows streaming of webcams, graphics, desktops from a PC to RTMP
 - [Larix Broadcaster](https://softvelum.com/larix/) for IOS and Android. Stream the phone’s camera to RTMP.
 - [Atem Mini Pro + (ISO)](https://www.blackmagicdesign.com/uk/products/atemmini) in the streaming XML, set the address to your rtmp address and stream to the Pi.
--[GoPro 7 , 8 ,9](https://gopro.com/en/gb/shop/live-streaming-cameras) The new GoPros can stream to a custom RTMP server when connected to a phone.
+- [GoPro 7 , 8 ,9](https://gopro.com/en/gb/shop/live-streaming-cameras) The new GoPros can stream to a custom RTMP server when connected to a phone.
