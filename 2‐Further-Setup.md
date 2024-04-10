@@ -17,3 +17,15 @@ To enable, in a terminal enter the following commands:
 Then you can access SSH in an SSH client like [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
 
 In Putty with SSH selected and port 22, enter the Raspberry Pi’s IP address and click **open**. After entering the Pi’s password, you should have access to its command line. _(The Pi’s default username is ‘Pi’)_
+
+## VNC
+
+This will provide a full desktop experience over the network.
+
+Install using `sudo apt install realvnc-vnc-server realvnc-vnc-viewer`
+
+Then `sudo raspi-config`
+
+Select **Interfacing Options**, select **VNC** and then **Yes**.
+
+Access the remote desktop using [RealVNC VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/) and, like PuTTY, enter the Pi’s IP address, user and password.
