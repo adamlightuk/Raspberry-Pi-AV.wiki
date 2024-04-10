@@ -106,6 +106,9 @@ rtmp {
 ```
 
 [This page](https://github.com/arut/nginx-rtmp-module/wiki/Directives) has a list of functions you can call to customise the stream. For example, only letting certain IP addresses push rtmp to the Pi.
-Press Ctrl-X then Y then ENTER to save and exit.
-Then restart NGINX by entering sudo systemctl restart nginx
+
+Press **Ctrl-X** then **Y** then **ENTER** to save and exit.
+
+Then restart NGINX by entering` sudo systemctl restart nginx`
+
 You can check that Nginx is active by going to the Raspberry Pi’s IP address in a browser. It should say ‘Welcome to nginx!’
