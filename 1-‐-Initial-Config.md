@@ -1,6 +1,6 @@
 # 1.0: Intro
 
-The Raspberry Pi is a fairly powerful computer box capable of many useful things in the live event/broadcasting field. I’ve collated my experimentation and ideas into this document so that you can use your Raspberry Pi at live events/streams. For most of this guide, I will use configuration through the terminal.
+The Raspberry Pi is a fairly powerful computer box capable of many useful things in the live event/broadcasting field. I’ve collated my experimentation and ideas into this document so that you can use your Raspberry Pi at live events/streams. For most of this guide, I will use configuration through the terminal. This means the steps should work on both a headless and desktop OS.
 
 The Raspberry Pi is a barebones single board computer (SBC). When you buy a Pi, there are several things you'll need to get started. 
 
