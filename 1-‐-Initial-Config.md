@@ -149,3 +149,5 @@ Press **Ctrl-X** then **Y** then **ENTER** to save and exit. Type `sudo reboot` 
 You're done! That's all the setup needed for the Pi to be usable.
 
 Now would be a good time to run `sudo apt-get update` and `sudo apt-get upgrade`
+
+[Next Page - 2: Further Setup](https://github.com/adamlightuk/Raspberry-Pi-AV/wiki/2%E2%80%90Further-Setup)
