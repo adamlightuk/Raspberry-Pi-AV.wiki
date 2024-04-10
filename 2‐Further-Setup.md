@@ -16,4 +16,4 @@ To enable, in a terminal enter the following commands:
 
 Then you can access SSH in an SSH client like [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
 
-In Putty with SSH selected and port 22, enter the Raspberry Pi’s IP address and click **open**. After entering the Pi’s password, you should have access to its command line. (The Pi’s default username is ‘Pi’)
+In Putty with SSH selected and port 22, enter the Raspberry Pi’s IP address and click **open**. After entering the Pi’s password, you should have access to its command line. _(The Pi’s default username is ‘Pi’)_
