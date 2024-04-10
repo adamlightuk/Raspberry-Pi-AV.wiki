@@ -54,4 +54,4 @@ From this page, you can select NDI sources and play them full screen on the Piâ€
 
 The developer claims that 720p30 is handled smoothly on a raspberry pi 4, while 1080p30 will have a few dropped frames.
 
-You could send NDI from OBS, NDI cameras, NDI Tools, Adobe Applications etc.
+_You could send NDI from OBS, NDI cameras, NDI Tools, Adobe Applications etc._
