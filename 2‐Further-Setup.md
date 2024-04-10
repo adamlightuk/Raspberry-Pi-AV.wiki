@@ -59,6 +59,9 @@ _You could send NDI from OBS, NDI cameras, NDI Tools, Adobe Applications etc._
 ## NDI
 
 [NDI](https://www.newtek.com/ndi/applications/) is a system of sending IP video streams around a network. Newtek, being the creator of NDI, has included excellent support for its line of vision mixers, the tricaster. However, Blackmagic has no official support for NDI in any of its products. NDI could be used to send program feeds around a building. Dicaffeine is the perfect solution for this. Simply deploy a Raspberry Pi to each Television and connect to the network. The RPis can be configured to play from a list of available sources from the web console.
+
 Adobe has [support for NDI](https://www.newtek.com/software/adobe-creative-cloud/), using a plugin, to output a feed from Premiere Pro to an NDI feed. This could be a really simple way of playing out video to an Atem by simply playing the timeline and inputting the NDI to an Atem using a RPi. OBS also has [support for NDI](https://obsproject.com/forum/resources/obs-ndi-newtek-ndi%E2%84%A2-integration-into-obs-studio.528/) output so you could send that feed over a network.
+
 You will need to be considerate about network bandwidth when using NDI as each feed could be up to 100Mbps for FHD. This is likely not a problem on a wired LAN but shouldn’t really be attempted with WiFi.
+
 NDI over the internet is not viable currently for normal folk. [Sienna Cloud](https://www.ndi.cloud/secure.html) is a bespoke NDI over the internet solution but is not available to the general public.
