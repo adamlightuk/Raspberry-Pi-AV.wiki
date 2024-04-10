@@ -127,3 +127,19 @@ Some useful services for rtmp encoding are:
 - [Larix Broadcaster](https://softvelum.com/larix/) for IOS and Android. Stream the phone’s camera to RTMP.
 - [Atem Mini Pro + (ISO)](https://www.blackmagicdesign.com/uk/products/atemmini) in the streaming XML, set the address to your rtmp address and stream to the Pi.
 - [GoPro 7 , 8 ,9](https://gopro.com/en/gb/shop/live-streaming-cameras) The new GoPros can stream to a custom RTMP server when connected to a phone.
+
+## Playback
+
+To playback the stream on the Pi on the HDMI, we can use the built in media player OMXPlayer:
+
+`omxplayer rtmp://127.0.0.1:1935/live/[stream-key]`
+
+This plays the rtmp stream from ‘local-host’ (i.e. itself)
+
+To exit the stream, press **q** .
+
+In a later section, we’ll automate this process so it will start the server and play the result on boot.
+
+The RTMP feed can also be played by any device on the network e.g. in VLC, open network stream and enter the RTMP address.
+
+**NOTE:** It is possible to stream to the Pi from over the internet from a different network or over 4G. To do this, you need to [enable port-forwarding](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide/) on your router to route traffic for port 1935 to the Pi’s IP address. Then instead of streaming to the Pi’s IP in the RTMP address, use its public address which is the IP address of the router. There are some potential security issues with opening ports on your router and often it's not possible if you don't have admin access to a venue’s networking gear. One solution to this could be using a custom VPN which we’ll set up later in the guide.
