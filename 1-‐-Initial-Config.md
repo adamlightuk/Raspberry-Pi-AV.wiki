@@ -66,4 +66,27 @@ To be able to communicate with the Pi over the network, it needs a static IP add
 
 We’ll set this up using a terminal window. To open one press **CTRL + ALT + T** .
 
+## Using WiFi
+
+Type:
+`ifconfig`
+To check what the wireless interface is called. It should be `wlan0`.
+Type: `sudo iwlist wlan0 scan`
+Find the desired network and its ESSDI tag.
+Type: `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`
+This will open the WiFi config in a text editor called Nano.
+Add the following lines: (Quote marks are vital)
+`network={`
+ `ssid=”[network ESSDI]”`
+ `psk=”[network password]”`
+Press **Ctrl-X** then **Y** then **ENTER** to save and exit.
+Type: `sudo nano /etc/dhcpcd.conf`
+This will open the network config file in a text editor called Nano.
+Add the following lines at the end of the file:
+interface wlan0
+static ip_address=[IP address]/24
+static routers=[Router IP address]
+static domain_name_servers=[Router IP address]
+Press Ctrl-X then Y then ENTER to save and exit. Type sudo reboot .
+
 
