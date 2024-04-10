@@ -112,3 +112,18 @@ Press **Ctrl-X** then **Y** then **ENTER** to save and exit.
 Then restart NGINX by entering` sudo systemctl restart nginx`
 
 You can check that Nginx is active by going to the Raspberry Pi’s IP address in a browser. It should say ‘Welcome to nginx!’
+
+## Stream
+
+To stream to the Pi, use the address in any rtmp encoder:
+
+`rtmp://[pi-ip-address]:1935/live/[stream-key]`
+
+_rtmp’s default port is 1935 ; live is the rtmp application ; stream key can be a set of characters to avoid unwanted people on the network tuning in. Don’t share this if you want to keep the stream private._
+
+Some useful services for rtmp encoding are:
+
+- [OBS](https://obsproject.com/) for mac, windows and linux. Allows streaming of webcams, graphics, desktops from a PC to RTMP
+- [Larix Broadcaster](https://softvelum.com/larix/) for IOS and Android. Stream the phone’s camera to RTMP.
+- [Atem Mini Pro + (ISO)](https://www.blackmagicdesign.com/uk/products/atemmini) in the streaming XML, set the address to your rtmp address and stream to the Pi.
+-[GoPro 7 , 8 ,9](https://gopro.com/en/gb/shop/live-streaming-cameras) The new GoPros can stream to a custom RTMP server when connected to a phone.
