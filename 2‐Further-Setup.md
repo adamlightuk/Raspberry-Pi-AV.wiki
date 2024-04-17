@@ -179,3 +179,29 @@ location ~ \.php$ {
 # fastcgi_pass 127.0.0.1:9000;
  }
 ```
+
+Press **Ctrl-X** then **Y** then **ENTER** to save and exit.
+
+Reload the config file: `sudo /etc/init.d/nginx reload`
+
+Rename the HTML file: `cd /var/www/html/`
+
+`sudo mv index.nginx-debian.html rtmp_auth.php`
+
+Edit this in Nano: `sudo nano rtmp_auth.php`
+
+Add the following:
+```
+<?php
+$username = $_POST["name"];
+$password = $_POST["psk"];
+$valid_users = array("[user1]" => "[password1]", "[user2" => "[password2]");
+if ($valid_users[$username] == $password) {
+ http_response_code(201); # return 201 "Created"
+ } else {
+ http_response_code(404); # return 404 "Not Found"
+}
+?>
+```
+Press **Ctrl-X** then **Y** then **ENTER** to save and exit.
+
