@@ -261,3 +261,9 @@ By default, NGINX will support multiple connections. These are set up each time 
 Aaron Parecki has a video guide of this setup linked [here](https://www.youtube.com/watch?v=MtETl23cnOA).
 
 **NOTE:** Sending RTMP over the internet could be fairly network intensive. This will only work with fairly low bitrate, low resolution video.**Testing Incomplete**
+
+## Dynamic DNS
+
+Your public IP address assigned to the router is required by any device outside the network. This will likely change each time the router has a power cycle or from time to time much like DHCP. To avoid having to manually type in the public IP address of the Raspberry Pi each time, dynamic dns can be used to assign the public IP address to a fixed domain. This domain can be used in place of the public IP address in the RTMP link.
+
+There are a list of free services [here](https://www.makeuseof.com/tag/5-best-dynamic-dns-providers-can-lookup-free-today/). **Testing Incomplete**
