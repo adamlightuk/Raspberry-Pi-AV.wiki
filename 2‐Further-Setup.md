@@ -205,3 +205,26 @@ if ($valid_users[$username] == $password) {
 ```
 Press **Ctrl-X** then **Y** then **ENTER** to save and exit.
 
+_(You can add as many users as you like with individual usernames and passwords.)_
+
+This code will check if the username and password of the RTMP player is correct. If incorrect, a 404 error will be sent.
+
+Open and edit the config file: `sudo nano /etc/nginx/nginx.conf`
+
+Make changes to look like this:
+
+```
+rtmp {
+ server {
+  listen 1935;
+  Chunk_size 4096;
+  ping 30s;
+  notify_method get;
+  application live {
+   live on;
+   on_publish http://[IP Address].com/rtmp_auth.php;
+   record off;
+  }
+ }
+}
+```
