@@ -143,3 +143,39 @@ In a later section, we’ll automate this process so it will start the server an
 The RTMP feed can also be played by any device on the network e.g. in VLC, open network stream and enter the RTMP address.
 
 **NOTE:** It is possible to stream to the Pi from over the internet from a different network or over 4G. To do this, you need to [enable port-forwarding](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide/) on your router to route traffic for port 1935 to the Pi’s IP address. Then instead of streaming to the Pi’s IP in the RTMP address, use its public address which is the IP address of the router. There are some potential security issues with opening ports on your router and often it's not possible if you don't have admin access to a venue’s networking gear. One solution to this could be using a custom VPN which we’ll set up later in the guide.
+
+## Confidence Monitor / Autocue
+
+This system could be used in reverse to send video to a source on or off the network. For example, providing talent with a confidence monitor or autocue in the field. To achieve this, your router will need to forward port 1935 to the Pi’s IP address. Then, any device on the internet can stream RTMP by using the public IP address and stream key. It is for this reason to keep the stream key strong as anyone on the internet could tune in. Note that the RTMP traffic doesn’t use port 1935. Only the handshake process takes place on this port to set up the connection over other ports. Note that anyone on the internet could stream to your Pi if they know your public IP address. You may want to try the steps below to include some security in the process.
+
+## Authentication
+
+You may want some additional security to avoid anyone from streaming to your Pi using the public IP address. You may also want some security avoiding anyone from tuning into the RTMP feed on the internet beyond just a stream key.
+
+To achieve this, we need to set up the NGINX to serve as a web server too. Given we have already set up RTMP, the webserver has already been set up. NGINX will serve whatever is in /var/www/html. In this case we need to serve a PHP file which can run our function.
+
+We need to install PHP with `sudo apt install php-fpm` 
+
+Enable PHP in NGINX. `cd /etc/nginx`
+
+`nano sites-enabled/default`
+
+Find the line: `index index.html index.htm;`
+
+Add this to the list: `index.php`
+
+Find this line: `# location ~ \.php$ {`
+
+Uncomment lines by removing # so it looks like this
+
+```
+# pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
+#
+location ~ \.php$ {
+ include snippets/fastcgi-php.conf;
+# With php-fpm (or other unix sockets):
+ fastcgi_pass unix:/var/run/php/php7.0-fpm.sock;
+# With php-cgi (or other tcp sockets):
+# fastcgi_pass 127.0.0.1:9000;
+ }
+```
