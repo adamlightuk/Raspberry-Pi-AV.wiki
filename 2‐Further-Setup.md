@@ -242,3 +242,22 @@ https://www.raspberrypi.org/documentation/remote-access/web-server/nginx.md
 
 https://smartshitter.com/musings/2018/06/nginx-rtmp-streaming-with-slightly-improved-authentication/
 
+## Example #1 - Streaming Bridge
+
+This is like the streaming bridge. However, it does require two devices, a Raspberry Pi on your network running NGINX and a playback device. This playback device could be a Raspberry Pi with OMX Player or it could be any computer running VLC.
+
+In this example, we have a programme being produced using an ATEM Mini Pro. The client wants to send a video feed of the programme to another building on another network. You’ll need to set up forwarding port 1935 to your Raspberry Pi’s IP address on your network’s router.
+
+Run NGINX on the RPi listening to Port 1935 as above.
+
+Stream the Atem Mini Pro to the RPi on RTMP. (Set up a custom RTMP destination in the streaming XML)
+
+Ensure your streaming Key is strong.
+
+You should now be able to play the stream from anywhere using the RTMP address of the public IP address.
+
+By default, NGINX will support multiple connections. These are set up each time using port 1935 and unicast so each connection is set up independently.
+
+Aaron Parecki has a video guide of this setup linked [here](https://www.youtube.com/watch?v=MtETl23cnOA).
+
+**NOTE:** Sending RTMP over the internet could be fairly network intensive. This will only work with fairly low bitrate, low resolution video.**Testing Incomplete**
