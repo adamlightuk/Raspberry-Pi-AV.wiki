@@ -228,3 +228,17 @@ rtmp {
  }
 }
 ```
+Press **Ctrl-X** then **Y** then **ENTER** to save and exit.
+
+To send RTMP from an encoder, use the following address:
+
+`rtmp://[IP Address]/live/[user1]?psk=[password1]`
+
+_In this case, the ‘streaming key’ is the username and password in the format shown above._
+
+**Testing Incomplete**
+
+https://www.raspberrypi.org/documentation/remote-access/web-server/nginx.md
+
+https://smartshitter.com/musings/2018/06/nginx-rtmp-streaming-with-slightly-improved-authentication/
+
