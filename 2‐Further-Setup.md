@@ -344,6 +344,27 @@ Set up the Pi to auto login to a desktop environment:
 **1:System Options ; S5:Boot/Autologin ; B4:Desktop Autologin;**
 **Finish**
 
+Now we’ll write a script to start Chrome full screen.
+
+`nano /home/pi/kiosk.sh`
+
+Within this file, add the following:
+
+_ (Note that some of these options are incompatible with older RPis. My RPI 1b skips over the lines it doesn’t like)_
+
+```
+#!/bin/bash
+xset s noblank
+xset s off
+xset -dpms
+unclutter -idle 0.5 -root &
+
+sed -i 's/"exited_cleanly":false/"exited_cleanly":true/' /home/pi/.config/chromium/Default/Preferences
+
+sed -i 's/"exit_type":"Crashed"/"exit_type":"Normal"/' /home/pi/.config/chromium/Default/Preferences
+
+/usr/bin/chromium-browser --noerrdialogs --disable-infobars --kiosk https://www.nayuki.io/res/full-screen-clock-javascript/full-screen-clock-24hr-with-seconds.html &
+```
 
 
 
