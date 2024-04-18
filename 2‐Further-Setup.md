@@ -350,7 +350,7 @@ Now we’ll write a script to start Chrome full screen.
 
 Within this file, add the following:
 
-_ (Note that some of these options are incompatible with older RPis. My RPI 1b skips over the lines it doesn’t like)_
+_(Note that some of these options are incompatible with older RPis. My RPI 1b skips over the lines it doesn’t like)_
 
 ```
 #!/bin/bash
