@@ -474,7 +474,16 @@ sudo apt update
 ```
 sudo apt install libx264-dev libx265-dev libnuma-dev libvpx-dev libfdk-aac-dev libopus-dev libaom-dev libdav1d-dev libass-dev libfreetype6-dev libmp3lame-dev libvorbis-dev libxml2-dev libdrm-dev
 ```
+```
+./configure --extra-ldflags="-latomic" --enable-libsrt --enable-libvpx --enable-libx264 --enable-libx265 --enable-gpl --enable-nonfree --arch=aarch64 --enable-libaom --enable-libass --enable-libfdk-aac --enable-libfreetype --enable-libmp3lame --enable-libopus --enable-libvorbis --enable-libvpx --enable-libxml2 --enable-libdrm
+```
+`make`
 
+`sudo make install`
+
+`sudo ldconfig`
+
+`ffmpeg -protocols`
 
 
 
