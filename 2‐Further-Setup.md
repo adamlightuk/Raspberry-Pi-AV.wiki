@@ -549,7 +549,38 @@ Enable the camera in` sudo raspi-config` and interfaces
 
 This command will stream an SRT feed to a server
 
-```raspivid -o - -t 0 -w 1280 -h 720 -fps 25 -b 4000000 -g 50 | ffmpeg -re -ar 44100 -ac 2 -acodec pcm_s16le -f s16le -ac 2 -i /dev/zero -f h264 -i - -vcodec copy -acodec aac -ab 128k -g 50 -strict experimental -f mpegts srt://<SERVER IP>:9999?pkt_size=1316```
+```
+raspivid -o - -t 0 -w 1280 -h 720 -fps 25 -b 4000000 -g 50 | ffmpeg -re -ar 44100 -ac 2 -acodec pcm_s16le -f s16le -ac 2 -i /dev/zero -f h264 -i - -vcodec copy -acodec aac -ab 128k -g 50 -strict experimental -f mpegts srt://<SERVER IP>:9999?pkt_size=1316
+```
+
+# 2.15: Playout Bee
+
+Playoutbee is a Hyperdeck emulator that should allow you play video clips from a raspberry pi 4 and be controlled by the Atem software control or through companion
+
+https://gumroad.com/l/playoutbee
+
+# 3.0: Making a streamlined system
+
+We don’t want to have to deal with command line interfaces or even a mouse and keyboard when installed into a streaming system. If we have multiple Pis with only one function each, the Pi could boot into the process it’s intended for. If the Pi has more than one function, we need to find a way to select a function easily. We could do this with either a touch screen or physical GPI buttons.
+
+# 3.1: Start on Boot
+
+For single use RPis, starting the program on boot means no user input is required.
+
+https://learn.sparkfun.com/tutorials/how-to-run-a-raspberry-pi-program-on-startup#method-2-autostart
+
+# 3.2: Touchscreen Control
+
+[Raspberry Pi 7" Touch Screen](https://shop.pimoroni.com/products/raspberry-pi-7-touchscreen-display-with-frame?variant=2677960835082&currency=GBP&utm_source=google&utm_medium=cpc&utm_campaign=google+shopping&gclid=CjwKCAjwtNf6BRAwEiwAkt6UQsgO0bm8uz77wAdlnCK1IcFDOyUkmvG3ABYls4EBDDtVJ-ImLYW7xBoCEjcQAvD_BwE)
+
+# 3.3: Start a program with a button
+
+https://www.instructables.com/id/Use-a-Button-to-Execute-Commands-on-a-Raspberry-Pi/
+
+# Thank You
+
+Thanks for reading this far. It's quite interesting what these inexpensive little computers can do and having a few in a flight case running a livestream could be genuinely useful . As you can see, I have a load of other ideas to take this guide. I’m sure you clever people will have some excellent ideas too.
+
 
 
 
