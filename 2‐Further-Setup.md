@@ -549,7 +549,7 @@ Enable the camera in` sudo raspi-config` and interfaces
 
 This command will stream an SRT feed to a server
 
-``raspivid -o - -t 0 -w 1280 -h 720 -fps 25 -b 4000000 -g 50 | ffmpeg -re -ar 44100 -ac 2 -acodec pcm_s16le -f s16le -ac 2 -i /dev/zero -f h264 -i - -vcodec copy -acodec aac -ab 128k -g 50 -strict experimental -f mpegts srt://<SERVER IP>:9999?pkt_size=1316``
+```raspivid -o - -t 0 -w 1280 -h 720 -fps 25 -b 4000000 -g 50 | ffmpeg -re -ar 44100 -ac 2 -acodec pcm_s16le -f s16le -ac 2 -i /dev/zero -f h264 -i - -vcodec copy -acodec aac -ab 128k -g 50 -strict experimental -f mpegts srt://<SERVER IP>:9999?pkt_size=1316```
 
 
 
