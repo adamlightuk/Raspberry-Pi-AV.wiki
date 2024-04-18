@@ -431,7 +431,18 @@ To do this go to Settings, Calling, Advanced and Allow NDI Usage.
 
 # 2.12: Streaming Bridge
 
-<iframe width="750" height="422" src="https://www.youtube.com/embed/MtETl23cnOA" title="How to make a DIY Streaming Bridge with a Raspberry Pi for the ATEM Mini and OBS" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+Aaron Parecki Video:
+
+https://youtu.be/MtETl23cnOA
+
+# 2.13: Teleprompter
+
+https://imaginary.tech/teleprompter/
+
+# 2.14 - Compiling FFMPEG
+
+## 2.14.2: SRT
+
 
 
 
