@@ -443,9 +443,22 @@ https://imaginary.tech/teleprompter/
 
 ## 2.14.2: SRT
 
+SRT is the new standard of live transmission with very little latency. It is supported by a number of hardware and software encoders and decoders. However, there is limited support for free SRT servers. SRT uses [UDP](https://www.ionos.co.uk/digitalguide/server/know-how/udp-user-datagram-protocol/), meaning latency remains incredibly low. We’ll use FFMPEG, a free program that can convert between many formats.
 
+https://www.youtube.com/watch?v=XOtUOVhussc
 
+**First Download SRT Source code**
 
+```
+sudo apt install build-essential git tclsh cmake libssl-dev
+ git clone https://github.com/Haivision/srt.git
+cd srt
+git checkout v1.4.4
+./configure
+make 
+sudo make install
+sudo ldconfig
+```
 
 
 
