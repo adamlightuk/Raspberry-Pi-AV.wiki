@@ -451,7 +451,7 @@ https://www.youtube.com/watch?v=XOtUOVhussc
 
 ```
 sudo apt install build-essential git tclsh cmake libssl-dev
- git clone https://github.com/Haivision/srt.git
+git clone https://github.com/Haivision/srt.git
 cd srt
 git checkout v1.4.4
 ./configure
@@ -459,6 +459,22 @@ make
 sudo make install
 sudo ldconfig
 ```
+
+**Now time for FFMPEG**
+
+You should make sure there isn't already FFMPEG installed ffmpeg
+
+```
+cd ..
+git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg
+cd ffmpeg/
+git checkout -b work n4.4
+sudo apt update
+```
+```
+sudo apt install libx264-dev libx265-dev libnuma-dev libvpx-dev libfdk-aac-dev libopus-dev libaom-dev libdav1d-dev libass-dev libfreetype6-dev libmp3lame-dev libvorbis-dev libxml2-dev libdrm-dev
+```
+
 
 
 
