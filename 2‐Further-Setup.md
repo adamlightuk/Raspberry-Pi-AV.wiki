@@ -485,6 +485,79 @@ sudo apt install libx264-dev libx265-dev libnuma-dev libvpx-dev libfdk-aac-dev l
 
 `ffmpeg -protocols`
 
+This should return a list of supported protocols and SRT should be included in both input and output
+
+Diagram of SRT streams:
+
+![Diagram of SRT streams](https://files.gitbook.com/v0/b/gitbook-legacy-files/o/assets%2Fraspberry-pi-broadcast-configuration%2F-MXYUkzUcpAv3cYhAaCm%2F-MXYXtJxb-M_R53_E8he%2F2.jpeg?generation=1617651539790010&alt=media)
+
+This diagram shows an instance in which an SRT stream is received at a remote site without a known IP address. This could be used as a confidence monitor or remote autocue when using the open internet or on 4G or 5G.
+
+This is also how the streaming bridge would work with the received video being on another known network.
+
+To receive video from a remote contributor, the FFMPEG modes are reversed. The Source SRT stream will be in **Caller Mode** meaning the Listener IP address (studio) is known. Below is a table explaining the uses of each of the SRT Call Modes.
+
+_Listener Mode is always the device where you’ve set up port forwarding and know the IP address of the device._
+
+![From the SRT alliance deployment guide: https://www.vmix.com/download/SRT_Alliance_Deployment_Guide.pdf](https://files.gitbook.com/v0/b/gitbook-legacy-files/o/assets%2Fraspberry-pi-broadcast-configuration%2F-MXYUkzUcpAv3cYhAaCm%2F-MXYXtJydCemxAYAhiyj%2F3.png?generation=1617651539837520&alt=media)
+
+**FFMPEG Commands**
+
+**SRT Source Caller Mode** - For use at the camera end when when sending video to a studio of known IP address:
+
+**SRT Destination Listener Mode** - For use in a studio when receiving a camera feed from unknown IP address:
+
+**SRT Source Listener Mode **- For use when sending a return feed, remote autocue or as a streaming bridge when the destination address is unknown:
+
+**SRT Destination Caller Mode** - For use on the receiving end when the Video coming in is from a known IP address e.g. streaming bridge:
+
+I have not fully investigated the use of SRT but there are some links below.
+
+https://medium.com/@eyevinntechnology/using-ffmpeg-and-srt-to-transport-video-signal-to-the-cloud-7160960f846a
+
+https://www.vmix.com/download/SRT_Alliance_Deployment_Guide.pdf
+
+https://github.com/Edward-Wu/srt-live-server
+
+https://trac.ffmpeg.org/wiki/CompilationGuide/RaspberryPi
+
+https://stackoverflow.com/questions/50967706/how-to-compile-ffmpeg-with-enabling-libsrt
+
+https://github.com/Haivision/srt/issues/1176
+
+https://trac.ffmpeg.org/wiki/CompilationGuide/Ubuntu
+
+https://stackoverflow.com/questions/55176242/how-to-configure-ffmpeg-with-libsrt-secure-reliable-transport-protocol
+
+https://www.youtube.com/watch?v=GTzEAU108Mg&t=301s
+
+https://ffmpeg.org/ffmpeg-protocols.html#srt
+
+https://srtlab.github.io/srt-cookbook/apps/ffmpeg/
+
+http://www.ffmpeg-archive.org/compile-error-ERROR-srt-gt-1-2-0-not-found-using-pkg-config-td4683816.html
+
+https://projects.raspberrypi.org/en/projects/infrared-bird-box/10
+
+https://www.undergroundnews.dk/index.php/item/107-rtmp-eller-srt-streaming
+
+## Streaming Raspberry Pi Camera
+
+There are numerous raspberry Pi cameras available that connect to the ribbon connector. 
+
+Enable the camera in` sudo raspi-config` and interfaces
+
+This command will stream an SRT feed to a server
+
+``raspivid -o - -t 0 -w 1280 -h 720 -fps 25 -b 4000000 -g 50 | ffmpeg -re -ar 44100 -ac 2 -acodec pcm_s16le -f s16le -ac 2 -i /dev/zero -f h264 -i - -vcodec copy -acodec aac -ab 128k -g 50 -strict experimental -f mpegts srt://<SERVER IP>:9999?pkt_size=1316``
+
+
+
+
+
+
+
+
 
 
 
