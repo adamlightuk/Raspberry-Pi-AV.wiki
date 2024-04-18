@@ -366,6 +366,75 @@ sed -i 's/"exit_type":"Crashed"/"exit_type":"Normal"/' /home/pi/.config/chromium
 /usr/bin/chromium-browser --noerrdialogs --disable-infobars --kiosk https://www.nayuki.io/res/full-screen-clock-javascript/full-screen-clock-24hr-with-seconds.html &
 ```
 
+Press **Ctrl-X **then **Y** then **ENTER** to save and exit.
+
+For more in depth info into what this script does, see the PiMyLifeUp link above.
+
+We can now autostart this script when the Pi boots into the desktop environment.
+
+`mkdir /home/pi/.config/autostart`
+
+`nano /home/pi/.config/autostart/clock.desktop`
+
+Copy the following into the file:
+
+```
+[Desktop Entry]
+Type=Application
+Name=Clock
+Exec= sh /home/pi/kiosk.sh
+```
+
+# 2.6: Scoreboard
+
+Custom Solution Needs Tidying Up
+
+# 2.7: Stream Deck - Companion
+
+https://github.com/bitfocus/companion
+
+https://github.com/bitfocus/companion/wiki/Companion-on-the-Raspberry-Pi
+
+The Streamdeck is a hardware button grid usually used by gamers. Bitfocus Companion is a piece of software that enables communication with the Streamdeck and lots of broadcast devices like Atems. Running the companion software on a Pi means you can simply plug in the streamdeck and be ready to go without the need for a laptop.
+
+Bitfocus provide a ready made image for Raspberry Pi that is already configured with companion. The steps to install it can be found on the GitHub guide above.
+
+# 2.8: VPN
+
+If you don’t have access to the router that gives you a public IP address, e.g. you’ve been given a LAN connection to connect your router to, then a VPN will allow you to work with sources and destinations outside the network. This is because port forwarding needs to be enabled on the router that interfaces with the internet. A VPN (Virtual Private Network) means that a device outside the network is given a virtual IP address from within the network. The reason this is beneficial is that you could send and receive RTMP or NDI to someone in a different location. Unfortunately, VPNs will incur more latency as the packets are encrypted as they’re sent to your network. It is possible to run a VPN on a Raspberry Pi. **Testing Incomplete**
+
+https://www.pcmag.com/how-to/how-to-create-a-vpn-server-with-raspberry-pi
+
+# 2.9: Cleanfeed - Podcasting
+
+https://cleanfeed.net/
+
+https://blog.cleanfeed.net/cleanfeed-on-a-raspberry-pi/
+
+Set this up full screen on a browser
+
+# 2.10: H2R Graphics
+
+https://h2r.graphics/
+
+H2R Graphics is a software package designed by John Barker. It's designed to output lower thirds, text, pictures and more on screen. It can be controlled over a network. While H2R could be installed on a Pi directly (there are instructions for this here: https://docs.h2r.graphics/getting-started), it could also be run on any machine on the network and the Pi could simply serve up the HTML webpage output. 
+
+The software is free however, there is a paid version available with more features.
+
+# 2.11: Skype Guest
+
+Skype added support for NDI in 2018. This means you can send individual callers to an NDI feed to include in your show. The Raspberry Pi can’t be used for the actual Skype call. However, the Dicaffeine software in 2.2 could be used to bring a guest into an Atem.
+
+[Skye for content creators](https://www.skype.com/en/content-creators/) would need to run on a computer on the network set up to output NDI feeds.
+
+To do this go to Settings, Calling, Advanced and Allow NDI Usage.
+
+# 2.12: Streaming Bridge
+
+<iframe width="750" height="422" src="https://www.youtube.com/embed/MtETl23cnOA" title="How to make a DIY Streaming Bridge with a Raspberry Pi for the ATEM Mini and OBS" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
+
 
 
 
