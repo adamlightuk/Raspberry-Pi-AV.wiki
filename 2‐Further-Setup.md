@@ -267,3 +267,86 @@ Aaron Parecki has a video guide of this setup linked [here](https://www.youtube.
 Your public IP address assigned to the router is required by any device outside the network. This will likely change each time the router has a power cycle or from time to time much like DHCP. To avoid having to manually type in the public IP address of the Raspberry Pi each time, dynamic dns can be used to assign the public IP address to a fixed domain. This domain can be used in place of the public IP address in the RTMP link.
 
 There are a list of free services [here](https://www.makeuseof.com/tag/5-best-dynamic-dns-providers-can-lookup-free-today/). **Testing Incomplete**
+
+## FFMPEG
+
+[FFMPEG](https://ffmpeg.org/) is a system to convert between codecs and hardware instances. It could be useful to receive an RTMP feed and convert it to a different codec. Testing Incomplete
+
+## Restreaming
+
+The Atem Mini Pro only has one RTMP encoder built in. Therefore, you can’t send it to more than one place at a time. However, by sending the RTMP feed into the Raspberry Pi, NGINX can distribute that feed to many different destinations like YouTube, Facebook, Twitch etc.
+
+To do this, in a terminal open the NGINX config file by typing:
+
+`sudo nano /etc/nginx/nginx.conf`
+
+Find where we configured RTMP earlier.
+
+```
+rtmp {
+ server {
+  listen 1935;
+  chunk_size 4096;
+  application live {
+   live on;
+   record off;
+  }
+ }
+}
+```
+
+Underneath ‘`record off;`’, add push then your RTMP link from the streaming provider that you are given by YouTube, Facebook, Twitch etc.
+
+It should look like this for a YouTube stream with the stream key provided by your YouTube Studio Page.
+
+```
+live on;
+record off;
+push rtmp://a.rtmp.youtube.com/live2/[stream key]
+```
+
+You can add multiple push lines to send the stream to multiple places. Ensure you only start a stream after you have configured the live stream title, thumbnail, privacy settings etc. **Testing Incomplete**
+
+Cloud Server
+
+## Cloud Server
+
+Unfortunately, in most venues, you won’t have admin access to their networking equipment. Therefore, your RTMP server could be on your own network with admin access. The diagram below shows the setup for a portable solution.
+
+![Cloud RTMP Diagram](https://files.gitbook.com/v0/b/gitbook-legacy-files/o/assets%2Fraspberry-pi-broadcast-configuration%2F-MXYUkzUcpAv3cYhAaCm%2F-MXYXtJwMS4Rnm4NAHmV%2F1.png?generation=1617651539789901&alt=media)
+
+For receiving incoming video from an RTMP encoder, the RTMP encoder sends its stream to the Public IP address or DDNS of Router A. The NIGNX server on the RPi serves this stream up outgoing onto the internet. On your own internal network with no port forwarding available, you can then stream the RTMP feed pointing to the Public IP address or DDNS of Router A.
+
+The same is true of sending video to another source but in reverse. The encoder, from within your network, sends RTMP to the Public IP address or DDNS of Router A. The RPi NGINX restreams this on the internet accessible by any decoder using that same IP address or DDNS.
+
+As far as I’m aware, this is the only solution to avoiding network configuration of whichever network you are streaming from for free. You have effectively made a personal cloud solution. There are services that could run this for you in the cloud with much higher processing power like [Google Cloud](https://cloud.google.com/), [AWS](https://aws.amazon.com/), [Microsoft Cloud.](https://azure.microsoft.com/en-gb/) However, these will all have a running subscription cost. **Testing Incomplete**
+
+# 2.5: Station Clock
+
+https://www.nayuki.io/res/full-screen-clock-javascript/full-screen-clock-24hr-with-seconds.html
+
+https://pimylifeup.com/raspberry-pi-kiosk/
+
+https://learn.sparkfun.com/tutorials/how-to-run-a-raspberry-pi-program-on-startup#method-2-autostart
+
+https://scribles.net/silent-boot-up-on-raspbian-stretch/
+
+Set this up full screen on boot using a chromium browser
+
+We’ll use the following packages.
+
+`sudo apt-get install xdotool unclutter sed`
+
+Set up the Pi to auto login to a desktop environment:
+
+`sudo raspi-config`
+
+**1:System Options ; S5:Boot/Autologin ; B4:Desktop Autologin;**
+**Finish**
+
+
+
+
+
+
+
